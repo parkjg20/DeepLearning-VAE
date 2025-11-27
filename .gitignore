@@ -1,0 +1,7 @@
+/MNIST/
+.DS_Store
+.idea
+
+.ipynb_checkpoints
+
+*.png

@@ -1,0 +1,28 @@
+services:
+  deeplearning:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    container_name: deeplearning_env
+    platform: linux/arm64
+    volumes:
+      - ./:/workspace
+      - ./data:/workspace/data
+      - ./models:/workspace/models
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: jupyter lab --ip=0.0.0.0 --port=32001 --no-browser --allow-root --notebook-dir=/workspace
+    ports:
+      - "32001:32001"
+    networks:
+      - deeplearning_network
+
+networks:
+  deeplearning_network:
+    driver: bridge
+
